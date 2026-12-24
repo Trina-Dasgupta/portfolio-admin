@@ -28,6 +28,7 @@ const INITIAL_FORM = {
   readmeContent: "",
   gitHubLink: "",
   liveLink: "",
+  videoLink: "",
   images: [],
   tags: [],
   developmentSummary: [],
@@ -161,7 +162,8 @@ export const CreateProjectDialog = ({ setOriginalData, setProjects }) => {
               label="GitHub Link"
               value={formData.gitHubLink}
               onChange={(e) => updateField("gitHubLink", e.target.value)}
-              placeholder="Enter project GitHub Link"
+              placeholder="Leave empty if the code is private"
+              required={false}
             />
 
             <FormField
@@ -170,7 +172,18 @@ export const CreateProjectDialog = ({ setOriginalData, setProjects }) => {
               label="Live link"
               value={formData.liveLink}
               onChange={(e) => updateField("liveLink", e.target.value)}
-              placeholder="Enter project Live Link"
+              placeholder="Leave empty if there is no live demo"
+              required={false}
+            />
+
+            <FormField
+              type="url"
+              id="videoLink"
+              label="Video Link"
+              value={formData.videoLink}
+              onChange={(e) => updateField("videoLink", e.target.value)}
+              placeholder="Link to an .mp4 overview (optional)"
+              required={false}
             />
 
             <FormField

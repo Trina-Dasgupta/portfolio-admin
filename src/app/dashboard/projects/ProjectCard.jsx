@@ -62,7 +62,8 @@ export const ProjectCard = ({
           label="GitHub Link"
           value={project.gitHubLink}
           onChange={(e) => updateField("gitHubLink", e.target.value)}
-          placeholder="Enter project GitHub Link"
+          placeholder="Leave empty if the code is private"
+          required={false}
         />
 
         <FormField
@@ -71,7 +72,18 @@ export const ProjectCard = ({
           label="Live link"
           value={project.liveLink}
           onChange={(e) => updateField("liveLink", e.target.value)}
-          placeholder="Enter project Live Link"
+          placeholder="Leave empty if there is no live demo"
+          required={false}
+        />
+
+        <FormField
+          type="url"
+          id="videoLink"
+          label="Video Link"
+          value={project.videoLink}
+          onChange={(e) => updateField("videoLink", e.target.value)}
+          placeholder="Link to an .mp4 overview (optional)"
+          required={false}
         />
 
         <FormField

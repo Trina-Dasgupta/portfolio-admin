@@ -25,6 +25,7 @@ export const useProjects = () => {
               readmeContent: project.readmeContent || "",
               gitHubLink: project.gitHubLink || "",
               liveLink: project.liveLink || "",
+              videoLink: project.videoLink || "",
               images: project.images || [],
               tags: project.tags || [],
               developmentSummary: project.developmentSummary || [],
