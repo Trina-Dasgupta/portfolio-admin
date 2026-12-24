@@ -1,19 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Loader2, RefreshCw, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import DeleteButton from "@/components/DeleteButton";
 import PageHeader from "@/components/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,14 +19,7 @@ const details = ({ createdAt, totalMs, cost }) =>
     .join(" · ");
 
 function QuestionRow({ item, onDelete }) {
-  const [deleting, setDeleting] = useState(false);
   const answered = item.status === "answered";
-
-  const handleDelete = async () => {
-    setDeleting(true);
-    await onDelete(item._id);
-    setDeleting(false);
-  };
 
   return (
     <li>
@@ -57,25 +40,11 @@ function QuestionRow({ item, onDelete }) {
           {item.sources.length > 0 && (
             <p className="text-xs text-muted-foreground">Sources: {item.sources.join(", ")}</p>
           )}
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button variant="outline" size="sm" disabled={deleting}>
-                {deleting ? <Loader2 className="animate-spin" /> : <Trash2 />} Delete
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Delete this question?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  The question and its answer are deleted for good.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+          <DeleteButton
+            title="Delete this question?"
+            description="The question and its answer are deleted for good."
+            onDelete={() => onDelete(item._id)}
+          />
         </div>
       </details>
     </li>
@@ -109,13 +78,9 @@ export default function QuestionsPage() {
   }, [load]);
 
   const handleDelete = async (id) => {
-    try {
-      await api(`/questions/${id}`, { method: "DELETE" });
-      toast.success("Question deleted");
-      await load();
-    } catch (error) {
-      toast.error(error.message || "Couldn't delete the question");
-    }
+    await api(`/questions/${id}`, { method: "DELETE" });
+    toast.success("Question deleted");
+    await load();
   };
 
   return (

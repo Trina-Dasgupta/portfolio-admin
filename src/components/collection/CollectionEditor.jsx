@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ExternalLink, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import DeleteButton from "@/components/DeleteButton";
 import Editor from "@/components/editor/Editor";
 import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,12 @@ export default function CollectionEditor({ name, id }) {
     toast.success("Saved. It can take a minute to show on your site.");
   };
 
+  const remove = async () => {
+    await api(`${endpoint}/${id}`, { method: "DELETE" });
+    toast.success(`${singular[0].toUpperCase()}${singular.slice(1)} deleted`);
+    router.push(listPath);
+  };
+
   return (
     <div className="mx-auto w-full max-w-4xl space-y-5">
       <Link
@@ -59,11 +66,18 @@ export default function CollectionEditor({ name, id }) {
         <>
           <PageHeader title={isNew ? `Add ${singular}` : row(item).title}>
             {!isNew && (
-              <Button variant="outline" size="sm" asChild>
-                <a href={siteLink(item)} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink /> View on site
-                </a>
-              </Button>
+              <>
+                <Button variant="outline" size="sm" asChild>
+                  <a href={siteLink(item)} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink /> View on site
+                  </a>
+                </Button>
+                <DeleteButton
+                  title={`Delete this ${singular}?`}
+                  description={`"${row(item).title}" is removed from your site for good. This can't be undone.`}
+                  onDelete={remove}
+                />
+              </>
             )}
           </PageHeader>
           <Editor tabs={tabs} item={item} isNew={isNew} slug={isNew ? slug : undefined} onSave={save} />
