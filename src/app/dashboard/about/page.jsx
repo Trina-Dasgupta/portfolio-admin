@@ -1,5 +1,6 @@
 "use client";
 
+import CvUpload from "@/components/CvUpload";
 import FormField from "@/components/FormField";
 import FormTextarea from "@/components/FormTextarea";
 import ReadmeEditor from "@/components/ReadmeEditor";
@@ -52,6 +53,8 @@ export default function AboutPage() {
         <h1 className="text-3xl font-bold text-foreground max-[800px]:text-xl">
           About Page
         </h1>
+
+        <CvUpload />
 
         <Card>
           <CardHeader>
