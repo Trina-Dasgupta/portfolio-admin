@@ -7,6 +7,7 @@ import {
   FileText,
   FolderOpen,
   LayoutDashboard,
+  MessageCircleQuestion,
   Twitter,
   User,
 } from "lucide-react";
@@ -38,6 +39,7 @@ const data = {
         { title: "Experience", url: "/dashboard/experience", icon: Briefcase },
         { title: "Twitter", url: "/dashboard/twitter", icon: Twitter },
         { title: "Blogs", url: "/dashboard/blogs", icon: FileText },
+        { title: "Questions", url: "/dashboard/questions", icon: MessageCircleQuestion },
       ],
     },
   ],
