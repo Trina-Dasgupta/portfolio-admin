@@ -1,5 +1,40 @@
 import { useState } from "react";
 
+// Vercel rejects requests over 4.5MB, and base64 adds about a third
+const MAX_BLOB_FILE_SIZE = 3 * 1024 * 1024;
+
+const readAsDataURL = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
+const uploadToVercelBlob = async (file, key) => {
+  if (file.size > MAX_BLOB_FILE_SIZE) {
+    throw new Error("Image must be 3MB or smaller");
+  }
+
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/admin/vercel-blob-upload`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({
+        key,
+        fileData: await readAsDataURL(file),
+        contentType: file.type,
+      }),
+    }
+  );
+
+  const data = await res.json();
+  if (!data.success) throw new Error(data.message || "Image upload failed");
+  return data.data.url;
+};
+
 export const useS3Upload = () => {
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -30,7 +65,7 @@ export const useS3Upload = () => {
 
       setProgress(30);
 
-      const { url, s3ObjectKey, useLocal, key } = data.data;
+      const { url, s3ObjectKey, useLocal, useVercelBlob, key } = data.data;
 
       let finalURL;
 
@@ -54,6 +89,8 @@ export const useS3Upload = () => {
         }
 
         finalURL = uploadData.data.url;
+      } else if (useVercelBlob) {
+        finalURL = await uploadToVercelBlob(file, s3ObjectKey);
       } else {
         // Upload to S3
         await fetch(url, {
@@ -100,7 +137,7 @@ export const useS3Upload = () => {
         const data = await res.json();
         if (!data.success) throw new Error(data.message);
 
-        const { url, s3ObjectKey, useLocal, key } = data.data;
+        const { url, s3ObjectKey, useLocal, useVercelBlob, key } = data.data;
 
         if (useLocal) {
           // Upload to local server
@@ -118,6 +155,8 @@ export const useS3Upload = () => {
           if (!uploadData.success) throw new Error(uploadData.message);
 
           return uploadData.data.url;
+        } else if (useVercelBlob) {
+          return uploadToVercelBlob(file, s3ObjectKey);
         } else {
           // Upload to S3
           await fetch(url, {
