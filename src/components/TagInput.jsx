@@ -1,54 +1,57 @@
 "use client";
 
+import { useState } from "react";
+import { X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useState } from "react";
 
-export const TagInput = ({ label, tags, onAdd, onRemove, placeholder }) => {
+export const TagInput = ({ id, tags, onAdd, onRemove, placeholder }) => {
   const [value, setValue] = useState("");
 
   const handleAdd = () => {
-    if (value.trim()) {
-      onAdd(value.trim());
-      setValue("");
-    }
-  };
-
-   const handleKeyPress = (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      handleAdd();
-    }
+    const tag = value.trim();
+    if (tag && !tags.includes(tag)) onAdd(tag);
+    setValue("");
   };
 
   return (
-    <div className="grid gap-2">
-      <Label className="text-sm font-semibold text-foreground sm:text-base" >{label}</Label>
-      <div className="flex flex-wrap gap-2">
-        {tags.map((tag, i) => (
-          <Badge
-            key={i}
-            variant="outline"
-            className="flex items-center gap-2 px-3 py-1 rounded-lg"
-          >
-            <span className="truncate max-w-[200px]">{tag}</span>
-            <button type="button" onClick={() => onRemove(i)}>
-              ×
-            </button>
-          </Badge>
-        ))}
-      </div>
+    <div className="space-y-3">
+      {tags.length > 0 && (
+        <ul className="flex flex-wrap gap-2">
+          {tags.map((tag, i) => (
+            <li key={`${i}-${tag}`}>
+              <Badge variant="secondary" className="gap-1 py-1 pr-1 pl-2.5 text-sm font-normal">
+                {tag}
+                <button
+                  type="button"
+                  onClick={() => onRemove(i)}
+                  aria-label={`Remove ${tag}`}
+                  className="rounded p-0.5 text-muted-foreground hover:bg-background hover:text-foreground"
+                >
+                  <X className="size-3.5" />
+                </button>
+              </Badge>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="flex gap-2">
+        {/* Leaving the box adds what was typed, so it can't be lost on save */}
         <Input
+          id={id}
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder={placeholder}
-          onKeyPress={handleKeyPress}
-          className="text-sm text-foreground sm:text-base"
+          onBlur={handleAdd}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              handleAdd();
+            }
+          }}
+          placeholder={placeholder && `For example, ${placeholder}`}
         />
-        <Button type="button" onClick={handleAdd}>
+        <Button type="button" variant="outline" onClick={handleAdd}>
           Add
         </Button>
       </div>

@@ -1,12 +1,10 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Plus, X } from "lucide-react";
 import { useState } from "react";
 
 export const KeyValueInput = ({
-  label,
   items = [],
   onAdd,
   onRemove,
@@ -19,7 +17,7 @@ export const KeyValueInput = ({
 
   const handleAdd = () => {
     if (!key.trim() || !value.trim()) {
-      setError("Both key and value are required");
+      setError("Fill in both boxes");
       return;
     }
 
@@ -29,7 +27,7 @@ export const KeyValueInput = ({
         (item) => item.title.toLowerCase() === key.trim().toLowerCase()
       )
     ) {
-      setError("This key already exists");
+      setError("This title is already used");
       return;
     }
 
@@ -48,12 +46,6 @@ export const KeyValueInput = ({
 
   return (
     <div className="space-y-4">
-      {label && (
-        <Label className="text-sm font-semibold text-foreground sm:text-base">
-          {label}
-        </Label>
-      )}
-
       <div className="space-y-3">
         <div className="flex gap-2 max-[800px]:flex-col">
           <div className="flex-1">
@@ -132,7 +124,7 @@ export const KeyValueInput = ({
 
       {items.length === 0 && (
         <div className="text-center py-8 text-sm text-muted-foreground border-2 border-dashed rounded-lg">
-          No items added yet. Add your first key-value pair above.
+          Nothing added yet
         </div>
       )}
     </div>

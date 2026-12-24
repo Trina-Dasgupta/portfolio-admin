@@ -54,6 +54,9 @@ export function useTwitter() {
     setTweetId("");
   };
 
+  const handleRemoveTweet = (id) =>
+    setTwitterIds((prev) => prev.filter((tweet) => tweet !== id));
+
   const hasChanges = () => {
     return JSON.stringify(twitterIds) !== JSON.stringify(originalData);
   };
@@ -93,6 +96,7 @@ export function useTwitter() {
     tweetId,
     setTweetId,
     handleAddTweet,
+    handleRemoveTweet,
     handleSubmit,
     hasChanges,
   };

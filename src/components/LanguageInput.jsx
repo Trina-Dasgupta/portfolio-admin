@@ -2,7 +2,6 @@ import { useState } from "react";
 import { X, Plus, Code2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 
 export const LanguageInput = ({ languages = [], onAdd, onRemove }) => {
@@ -64,13 +63,6 @@ export const LanguageInput = ({ languages = [], onAdd, onRemove }) => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2">
-        <Code2 className="h-5 w-5 text-muted-foreground" />
-        <Label className="text-sm font-semibold text-foreground sm:text-base">
-          Languages Used
-        </Label>
-      </div>
-
       <div className="space-y-3">
         {/* Desktop Layout */}
         <div className="hidden sm:flex gap-2">

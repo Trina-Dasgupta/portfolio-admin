@@ -67,7 +67,7 @@ export function AppSidebar({ ...props }) {
               <SidebarMenu>
                 {item.items.map((nav) => (
                   <SidebarMenuItem key={nav.title}>
-                    <SidebarMenuButton asChild isActive={pathname === nav.url}>
+                    <SidebarMenuButton asChild isActive={pathname.startsWith(nav.url)}>
                       <Link href={nav.url} className="flex items-center gap-2">
                         <nav.icon className="w-4 h-4" />
                         {nav.title}
